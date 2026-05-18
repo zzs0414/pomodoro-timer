@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">番茄钟</h1>
+      <button id="settingsBtn" class="icon-btn" title="设置">⚙</button>
+    </div>
+
+    <!-- Timer Display -->
+    <div class="timer-section">
+      <div class="progress-ring-container">
+        <svg class="progress-ring" viewBox="0 0 200 200">
+          <circle class="progress-ring-bg" cx="100" cy="100" r="88"></circle>
+          <circle class="progress-ring-fill" cx="100" cy="100" r="88" id="progressCircle"></circle>
+        </svg>
+        <div class="timer-display">
+          <span id="timerText" class="timer-text">25:00</span>
+          <span id="statusLabel" class="status-label">就绪</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Session Info -->
+    <div class="session-info">
+      <span id="sessionCount">第 1 个番茄</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="resetBtn" class="ctrl-btn secondary" title="重置">↺</button>
+      <button id="startPauseBtn" class="ctrl-btn primary" title="开始">▶</button>
+      <button id="skipBtn" class="ctrl-btn secondary" title="跳过">⏭</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="todayCount">0</span>
+        <span class="stat-label">今日</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="weekCount">0</span>
+        <span class="stat-label">本周</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="totalCount">0</span>
+        <span class="stat-label">总计</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Overlay -->
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="settings-panel">
+      <h2>设置</h2>
+      <div class="setting-group">
+        <label>工作时间（分钟）</label>
+        <input type="number" id="workDuration" min="1" max="120" value="25">
+      </div>
+      <div class="setting-group">
+        <label>短休息时间（分钟）</label>
+        <input type="number" id="shortBreakDuration" min="1" max="60" value="5">
+      </div>
+      <div class="setting-group">
+        <label>长休息时间（分钟）</label>
+        <input type="number" id="longBreakDuration" min="1" max="120" value="15">
+      </div>
+      <div class="setting-group">
+        <label>长休息间隔（番茄数）</label>
+        <input type="number" id="longBreakInterval" min="1" max="10" value="4">
+      </div>
+      <div class="setting-group">
+        <label>
+          <input type="checkbox" id="soundEnabled" checked>
+          启用声音提醒
+        </label>
+      </div>
+      <div class="settings-actions">
+        <button id="saveSettingsBtn" class="ctrl-btn primary">保存</button>
+        <button id="closeSettingsBtn" class="ctrl-btn secondary">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
